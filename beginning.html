@@ -185,6 +185,11 @@
 
     .next-button:active { transform: scale(.98); }
 
+    .next-button:disabled {
+      opacity: .7;
+      cursor: wait;
+    }
+
     .popup-bubble {
       display: none;
       position: relative;
@@ -244,16 +249,16 @@
       <h1 id="page-title">Developer <span>verification.</span></h1>
       <p class="subtitle">A few details, just to make sure.</p>
 
-      <form autocomplete="off" onsubmit="return false;">
+      <form id="verification-form" autocomplete="off">
         <div class="fields">
-          <input class="answer-field" type="text" placeholder="Username of Developer" aria-label="Username of Developer" spellcheck="false">
-          <input class="answer-field" type="text" placeholder="Full Name Of Developer" aria-label="Full Name Of Developer" spellcheck="false">
-          <input class="answer-field" type="text" placeholder="Developer birthday (dd.mm)" aria-label="Developer birthday (dd.mm)" spellcheck="false">
-          <input class="answer-field" type="text" placeholder="Developer Fvrt Country" aria-label="Developer Fvrt Country" spellcheck="false">
-          <input class="answer-field" type="text" placeholder="Enter The Developer Code (dd.mm)" aria-label="Enter The Developer Code (dd.mm)" spellcheck="false">
+          <input class="answer-field" type="text" placeholder="Username of Developer" aria-label="Username of Developer" spellcheck="false" autocomplete="off">
+          <input class="answer-field" type="text" placeholder="Full Name Of Developer" aria-label="Full Name Of Developer" spellcheck="false" autocomplete="off">
+          <input class="answer-field" type="text" placeholder="Developer birthday (dd.mm)" aria-label="Developer birthday (dd.mm)" spellcheck="false" autocomplete="off">
+          <input class="answer-field" type="text" placeholder="Developer Fvrt Country" aria-label="Developer Fvrt Country" spellcheck="false" autocomplete="off">
+          <input class="answer-field" type="text" placeholder="Enter The Developer Code (dd.mm)" aria-label="Enter The Developer Code (dd.mm)" spellcheck="false" autocomplete="off">
         </div>
 
-        <button class="next-button" type="button" id="next-button">Next</button>
+        <button class="next-button" type="submit" id="next-button">Next</button>
         <div class="popup-bubble" id="error-popup" role="alert" aria-live="polite">
           One or more answers are incorrect. Please check and try again.
         </div>
@@ -275,36 +280,69 @@
   </main>
 
   <script>
-    // Reference answers are kept out of the visible interface.
-    // Note: values in a client-side HTML file can still be viewed in its source.
-    const verificationKeys = [
-      "imirhamza14",
-      "Mir Hamza Malik",
-      "1411",
-      "Egypt",
-      "1806"
-    ];
+    const API_URL = "https://hazel-verification.maliksahibhamza.workers.dev";
 
-    // Validate all five answers before moving to the next page.
+    const form = document.getElementById("verification-form");
     const answerFields = document.querySelectorAll(".answer-field");
     const nextButton = document.getElementById("next-button");
     const errorPopup = document.getElementById("error-popup");
 
-    nextButton.addEventListener("click", () => {
-      const enteredAnswers = Array.from(answerFields, field => field.value.trim().toLowerCase());
-      const correctAnswers = verificationKeys.map(answer => answer.trim().toLowerCase());
-      const allCorrect = enteredAnswers.every((answer, index) => answer === correctAnswers[index]);
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      errorPopup.classList.remove("show");
 
-      if (allCorrect) {
-        errorPopup.classList.remove("show");
-        window.location.href = "beginning-start.html";
-      } else {
+      const answers = Array.from(answerFields, field =>
+        field.value.trim().toLowerCase()
+      );
+
+      if (answers.some(answer => !answer)) {
+        errorPopup.textContent = "Please complete all five fields.";
         errorPopup.classList.add("show");
+        return;
+      }
+
+      nextButton.disabled = true;
+      nextButton.textContent = "Verifying...";
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ answers })
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success === true) {
+          window.location.href = "beginning-start.html";
+          return;
+        }
+
+        errorPopup.textContent =
+          response.status === 401
+            ? "One or more answers are incorrect. Please check and try again."
+            : "Verification service is unavailable. Please try again.";
+
+        errorPopup.classList.add("show");
+
+      } catch (error) {
+        errorPopup.textContent =
+          "Connection error. Please check your internet and try again.";
+        errorPopup.classList.add("show");
+
+      } finally {
+        nextButton.disabled = false;
+        nextButton.textContent = "Next";
       }
     });
 
     // Keep the two display choices mutually exclusive.
-    const choices = document.querySelectorAll('input[name="developer-choice"]');
+    const choices = document.querySelectorAll(
+      'input[name="developer-choice"]'
+    );
+
     choices.forEach((choice) => {
       choice.addEventListener("change", () => {
         if (choice.checked) {
