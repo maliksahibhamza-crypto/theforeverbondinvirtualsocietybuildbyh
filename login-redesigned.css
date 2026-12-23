@@ -1,0 +1,306 @@
+/* HAZEL — Blush & Rose editorial login */
+:root {
+  --ink: #351b2b;
+  --muted: #9b7d8d;
+  --rose: #e34d96;
+  --rose-deep: #d93686;
+  --rose-soft: #f8dce9;
+  --line: #f0b5d0;
+  --paper: #fff9fc;
+}
+
+* { box-sizing: border-box; }
+html { min-height: 100%; }
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  overflow-x: hidden;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 8% 4%, rgba(255, 204, 226, .66), transparent 29%),
+    radial-gradient(ellipse at 95% 18%, rgba(255, 220, 235, .72), transparent 25%),
+    radial-gradient(ellipse at 8% 96%, rgba(255, 215, 232, .65), transparent 26%),
+    linear-gradient(145deg, #fffafd 0%, #fff5fa 52%, #fffafd 100%);
+  font-family: "DM Sans", sans-serif;
+  position: relative;
+}
+button, input { font: inherit; }
+.page-shell {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 38px 20px;
+  position: relative;
+  z-index: 2;
+}
+.login-container {
+  width: min(100%, 490px);
+  padding: 12px 8px 24px;
+  text-align: center;
+  animation: pageEnter .9s ease both;
+}
+.brand-header { margin: 0 auto 28px; }
+.brand-monogram {
+  height: 116px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  color: var(--rose);
+}
+.brand-monogram span {
+  font: 118px/.9 "Cormorant Garamond", serif;
+  font-weight: 600;
+  position: relative;
+}
+.brand-monogram::before {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 52px;
+  border: 2px solid #e96ba7;
+  border-radius: 50%;
+  transform: rotate(-17deg);
+  opacity: .85;
+}
+.brand-monogram i {
+  position: absolute;
+  right: calc(50% - 67px);
+  bottom: 17px;
+  font-size: 25px;
+  color: #e75a9c;
+  background: #fff8fb;
+  padding: 4px;
+}
+.brand-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 8px;
+  color: var(--rose-deep);
+  font: 600 18px "Cormorant Garamond", serif;
+  letter-spacing: 5px;
+}
+.brand-name span { width: 34px; height: 1px; background: #ed7db0; }
+.welcome-heading { margin: 0 0 20px; }
+.welcome-heading h1 {
+  margin: 0;
+  color: #351b2b;
+  font: 500 clamp(53px, 12vw, 78px)/.98 "Great Vibes", cursive;
+  letter-spacing: -.8px;
+}
+.welcome-heading p {
+  margin: 3px 0 0;
+  color: var(--rose);
+  font: italic 600 clamp(45px, 10vw, 67px)/1.05 "Cormorant Garamond", serif;
+}
+.welcome-heading p span { font-weight: 700; }
+.heart-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 24px auto 34px;
+  color: #e85b9d;
+}
+.heart-divider span { width: min(25vw, 125px); height: 1px; background: linear-gradient(90deg, transparent, #e85b9d); }
+.heart-divider span:last-child { transform: rotate(180deg); }
+.heart-divider i { font-size: 24px; }
+#loginForm { width: 100%; }
+.input-box {
+  width: 100%;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  margin-bottom: 17px;
+  padding: 0 25px 0 52px;
+  border: 1.5px solid var(--line);
+  border-radius: 28px;
+  background: rgba(255,255,255,.48);
+  box-shadow: inset 0 1px 5px rgba(205, 105, 151, .035);
+  transition: border-color .25s ease, box-shadow .25s ease, background .25s ease, transform .25s ease;
+}
+.input-box:focus-within {
+  border-color: #e66aa5;
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 0 0 4px rgba(227,77,150,.08), 0 8px 24px rgba(194,91,139,.07);
+  transform: translateY(-1px);
+}
+.input-box input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 500 16px "DM Sans", sans-serif;
+}
+.input-box input::placeholder { color: #a17e90; opacity: 1; }
+.field-icon {
+  position: absolute;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #a77891;
+  font-size: 21px;
+}
+.password-box { padding-right: 58px; }
+.toggle-password {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  color: #a77891;
+  background: transparent;
+  cursor: pointer;
+}
+.toggle-password:hover { color: var(--rose-deep); background: #fff0f6; }
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 5px 29px;
+  font: 500 14px "DM Sans", sans-serif;
+}
+.remember-option { display: inline-flex; align-items: center; gap: 11px; color: #765467; cursor: pointer; }
+.remember-option input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.custom-check {
+  width: 25px;
+  height: 25px;
+  border: 1.7px solid #e99abe;
+  border-radius: 8px;
+  display: inline-grid;
+  place-items: center;
+  color: white;
+  background: rgba(255,255,255,.5);
+  transition: .2s ease;
+}
+.custom-check i { font-size: 12px; opacity: 0; }
+.remember-option input:checked + .custom-check { background: var(--rose); border-color: var(--rose); }
+.remember-option input:checked + .custom-check i { opacity: 1; }
+.remember-option input:focus-visible + .custom-check { outline: 3px solid rgba(227,77,150,.2); }
+#forgotPassword {
+  color: var(--rose-deep);
+  text-decoration: none;
+  font: italic 600 20px "Cormorant Garamond", serif;
+  white-space: nowrap;
+  border-bottom: 1px solid transparent;
+}
+#forgotPassword:hover { border-color: currentColor; }
+#loginBtn {
+  width: min(100%, 410px);
+  min-height: 76px;
+  border: 2px solid rgba(255,255,255,.85);
+  border-radius: 50px;
+  color: #fff;
+  background: linear-gradient(110deg, #ed69a8 0%, #df3f91 55%, #d93686 100%);
+  box-shadow: 0 12px 27px rgba(218, 58, 137, .22), 0 3px 0 rgba(186, 42, 111, .12);
+  cursor: pointer;
+  font: italic 600 37px "Cormorant Garamond", serif;
+  transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+}
+#loginBtn span { margin-left: 13px; font-style: normal; font-family: "DM Sans", sans-serif; font-weight: 400; }
+#loginBtn:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(218,58,137,.28); filter: saturate(1.06); }
+#loginBtn:active { transform: translateY(1px); }
+#loginBtn:disabled { cursor: wait; opacity: .75; transform: none; }
+.signup-text {
+  margin: 30px 0 0;
+  color: #68465a;
+  font: italic 500 20px "Cormorant Garamond", serif;
+}
+.signup-text a {
+  display: inline-block;
+  margin-left: 8px;
+  color: var(--rose-deep);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid #e86ba6;
+}
+.signup-text a:hover { color: #b92c70; }
+.ambient { position: fixed; z-index: 0; pointer-events: none; filter: blur(1px); opacity: .8; }
+.ambient-one {
+  width: 260px; height: 260px; top: -135px; left: -100px;
+  border-radius: 48% 52% 63% 37%; background: #f9d2e3;
+  transform: rotate(28deg);
+}
+.ambient-two {
+  width: 300px; height: 300px; right: -175px; bottom: -165px;
+  border: 2px solid #ef9fc3; border-radius: 50%;
+  box-shadow: 0 0 0 25px rgba(249,210,227,.25), 0 0 0 52px rgba(249,210,227,.13);
+}
+.petal {
+  position: fixed; z-index: 1; pointer-events: none;
+  width: 25px; height: 39px; border-radius: 85% 15% 80% 20%;
+  background: linear-gradient(145deg, #f7b8d2, #fce5ef);
+  opacity: .62; filter: blur(.2px);
+}
+.petal-a { left: 5%; bottom: 8%; transform: rotate(-36deg); }
+.petal-b { right: 6%; top: 8%; transform: rotate(28deg) scale(.8); }
+.petal-c { right: 15%; bottom: 7%; transform: rotate(65deg) scale(.55); }
+.sparkle { position: fixed; z-index: 1; color: #e95c9e; opacity: .8; pointer-events: none; font-size: 25px; }
+.sparkle-a { left: 7%; top: 30%; }
+.sparkle-b { right: 8%; top: 19%; font-size: 34px; }
+.sparkle-c { right: 5%; bottom: 24%; }
+#loading-screen {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: linear-gradient(145deg, #fff8fc, #fce8f1);
+  transition: opacity .65s ease, visibility .65s ease;
+}
+#loading-screen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+.loading-mark { color: var(--rose); font-size: 58px; animation: heartbeat 1.2s ease-in-out infinite; }
+.loading-brand { margin-top: 15px; color: var(--rose-deep); font: 600 22px "Cormorant Garamond", serif; letter-spacing: 8px; }
+.loading-line { width: 90px; height: 2px; margin-top: 22px; background: linear-gradient(90deg, transparent, var(--rose), transparent); animation: linePulse 1.2s ease-in-out infinite; }
+@keyframes heartbeat { 50% { transform: scale(1.12); } }
+@keyframes linePulse { 50% { opacity: .35; transform: scaleX(.65); } }
+@keyframes pageEnter { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 520px) {
+  .page-shell { padding: 25px 22px 35px; }
+  .login-container { padding: 0 0 10px; }
+  .brand-header { margin-bottom: 23px; }
+  .brand-monogram { height: 92px; }
+  .brand-monogram span { font-size: 96px; }
+  .brand-monogram::before { width: 180px; height: 43px; }
+  .brand-monogram i { right: calc(50% - 57px); bottom: 11px; font-size: 21px; }
+  .brand-name { font-size: 15px; letter-spacing: 4px; margin-top: 5px; }
+  .welcome-heading h1 { font-size: clamp(49px, 14vw, 66px); }
+  .welcome-heading p { font-size: clamp(42px, 12vw, 58px); }
+  .heart-divider { margin: 20px auto 27px; }
+  .input-box { height: 66px; border-radius: 24px; margin-bottom: 14px; padding-left: 49px; }
+  .field-icon { left: 21px; font-size: 19px; }
+  .form-options { margin: 21px 2px 25px; font-size: 12px; }
+  #forgotPassword { font-size: 18px; }
+  #loginBtn { min-height: 69px; font-size: 34px; }
+  .signup-text { font-size: 18px; margin-top: 25px; }
+  .sparkle-a { top: 26%; }
+}
+@media (max-height: 760px) and (min-width: 521px) {
+  .page-shell { padding-top: 20px; padding-bottom: 20px; }
+  .brand-header { margin-bottom: 14px; }
+  .brand-monogram { height: 80px; }
+  .brand-monogram span { font-size: 85px; }
+  .brand-monogram::before { height: 40px; }
+  .welcome-heading h1 { font-size: 58px; }
+  .welcome-heading p { font-size: 50px; }
+  .heart-divider { margin: 14px auto 20px; }
+  .input-box { height: 60px; margin-bottom: 12px; }
+  .form-options { margin: 16px 5px 20px; }
+  #loginBtn { min-height: 64px; }
+  .signup-text { margin-top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
