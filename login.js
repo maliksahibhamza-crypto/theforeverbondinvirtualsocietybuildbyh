@@ -1,21 +1,35 @@
-
 // ===============================
-// Firebase Imports
+// HAZEL — Firebase Login
 // ===============================
 
 import { auth } from "./firebase-config.js";
 
 import {
     signInWithEmailAndPassword,
-    sendPasswordResetEmail,
-    onAuthStateChanged
+    sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
 
 // ===============================
-// Loading / Intro Animation
+// Elements
 // ===============================
 
-const loadingScreen = document.getElementById("loading-screen");
+const $ = (id) => document.getElementById(id);
+
+const loadingScreen = $("loading-screen");
+const form = $("loginForm");
+const button = $("loginBtn");
+
+const usernameInput = $("username");
+const emailInput = $("email");
+const password = $("password");
+
+const togglePassword = $("togglePassword");
+const forgotPassword = $("forgotPassword");
+const rememberMe = $("rememberMe");
+
+// ===============================
+// Loading Screen
+// ===============================
 
 function hideLoadingScreen() {
 
@@ -23,79 +37,80 @@ function hideLoadingScreen() {
 
     loadingScreen.classList.add("hide");
 
-    // Remove from layout after fade-out
     setTimeout(() => {
-
         loadingScreen.style.display = "none";
-
-    }, 800);
+    }, 700);
 
 }
 
 window.addEventListener("load", () => {
 
-    // Animation sequence duration
-    // Heart -> Rose -> HAZEL title -> Login screen
-
-    setTimeout(() => {
-
-        hideLoadingScreen();
-
-    }, 6200);
+    setTimeout(hideLoadingScreen, 1100);
 
 });
 
 // ===============================
-// Password Toggle
+// Remember Me
 // ===============================
 
-const password = document.getElementById("password");
+// Save username and email only.
+// Never save the password.
 
-const togglePassword = document.getElementById("togglePassword");
+try {
 
-togglePassword.addEventListener("click", () => {
+    const saved = JSON.parse(
+        localStorage.getItem("hazelLoginDetails") || "null"
+    );
 
-    if (password.type === "password") {
+    if (saved) {
 
-        password.type = "text";
+        usernameInput.value = saved.username || "";
+        emailInput.value = saved.email || "";
 
-        togglePassword.innerHTML =
-            '<i class="fa-solid fa-eye-slash"></i>';
-
-    } else {
-
-        password.type = "password";
-
-        togglePassword.innerHTML =
-            '<i class="fa-solid fa-eye"></i>';
+        rememberMe.checked = true;
 
     }
 
+} catch (error) {
+
+    console.log("Remember Me unavailable.");
+
+}
+
+// ===============================
+// Password Visibility
+// ===============================
+
+togglePassword.addEventListener("click", () => {
+
+    const isPassword = password.type === "password";
+
+    password.type = isPassword ? "text" : "password";
+
+    togglePassword.innerHTML = isPassword
+        ? '<i class="fa-regular fa-eye-slash"></i>'
+        : '<i class="fa-regular fa-eye"></i>';
+
+    togglePassword.setAttribute(
+        "aria-label",
+        isPassword ? "Hide password" : "Show password"
+    );
+
 });
 
 // ===============================
-// Form Elements
-// ===============================
-
-const form = document.getElementById("loginForm");
-
-const button = document.getElementById("loginBtn");
-
-// ===============================
-// Login
+// Login Authentication
 // ===============================
 
 form.addEventListener("submit", async (e) => {
 
     e.preventDefault();
 
-    const username = document.getElementById("username").value.trim();
-
-    const email = document.getElementById("email").value.trim();
-
+    const username = usernameInput.value.trim();
+    const email = emailInput.value.trim();
     const pass = password.value;
 
-    if (username === "" || email === "" || pass === "") {
+    if (!username || !email || !pass) {
 
         alert("Please fill all fields.");
         return;
@@ -109,40 +124,68 @@ form.addEventListener("submit", async (e) => {
 
     try {
 
-        await signInWithEmailAndPassword(auth, email, pass);
+        // Remember Me functionality
+
+        if (rememberMe.checked) {
+
+            localStorage.setItem(
+                "hazelLoginDetails",
+                JSON.stringify({
+                    username: username,
+                    email: email
+                })
+            );
+
+        } else {
+
+            localStorage.removeItem("hazelLoginDetails");
+
+        }
+
+        // Firebase Authentication
+
+        await signInWithEmailAndPassword(
+            auth,
+            email,
+            pass
+        );
 
         alert("Login Successful!");
+
+        // Redirect after successful login
 
         window.location.href = "accounts.html";
 
     } catch (error) {
 
-        switch (error.code) {
+        const messages = {
 
-            case "auth/user-not-found":
-                alert("Account not found.");
-                break;
+            "auth/user-not-found":
+                "Account not found.",
 
-            case "auth/invalid-credential":
-                alert("Incorrect email or password.");
-                break;
+            "auth/invalid-credential":
+                "Incorrect email or password.",
 
-            case "auth/wrong-password":
-                alert("Incorrect password.");
-                break;
+            "auth/wrong-password":
+                "Incorrect password.",
 
-            case "auth/invalid-email":
-                alert("Invalid email address.");
-                break;
+            "auth/invalid-email":
+                "Invalid email address.",
 
-            default:
-                alert(error.message);
+            "auth/too-many-requests":
+                "Too many attempts. Please try again later."
 
-        }
+        };
+
+        alert(
+            messages[error.code] ||
+            "Login failed. Please try again."
+        );
 
         button.disabled = false;
 
-        button.innerHTML = "Login";
+        button.innerHTML =
+            'Login <span aria-hidden="true">→</span>';
 
     }
 
@@ -152,15 +195,18 @@ form.addEventListener("submit", async (e) => {
 // Forgot Password
 // ===============================
 
-document.getElementById("forgotPassword").addEventListener("click", async (e) => {
+forgotPassword.addEventListener("click", async (e) => {
 
     e.preventDefault();
 
-    const email = document.getElementById("email").value.trim();
+    const email = emailInput.value.trim();
 
-    if (email === "") {
+    if (!email) {
 
         alert("Please enter your email address first.");
+
+        emailInput.focus();
+
         return;
 
     }
@@ -180,56 +226,5 @@ document.getElementById("forgotPassword").addEventListener("click", async (e) =>
 });
 
 // ===============================
-// Enter Key Support
+// End of HAZEL Login
 // ===============================
-
-document.addEventListener("keydown", (e) => {
-
-    if (e.key === "Enter") {
-
-        form.requestSubmit();
-
-    }
-
-});
-
-// ===============================
-// Background Particles
-// ===============================
-
-if (typeof particlesJS !== "undefined") {
-
-    particlesJS("particles-js", {
-
-        particles: {
-
-            number: {
-                value: 45
-            },
-
-            color: {
-                value: "#d4af37"
-            },
-
-            shape: {
-                type: "circle"
-            },
-
-            opacity: {
-                value: 0.35
-            },
-
-            size: {
-                value: 4
-            },
-
-            move: {
-                enable: true,
-                speed: 1
-            }
-
-        }
-
-    });
-
-}
