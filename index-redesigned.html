@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff7fb">
+  <title>HAZEL | Welcome Back</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="petal petal-a"></div>
+  <div class="petal petal-b"></div>
+  <div class="petal petal-c"></div>
+  <div class="sparkle sparkle-a">✦</div>
+  <div class="sparkle sparkle-b">✧</div>
+  <div class="sparkle sparkle-c">✦</div>
+
+  <div id="loading-screen" aria-label="Loading HAZEL">
+    <div class="loading-mark"><i class="fa-regular fa-heart"></i></div>
+    <div class="loading-brand">HAZEL</div>
+    <div class="loading-line"></div>
+  </div>
+
+  <main class="page-shell">
+    <section class="login-container" aria-label="HAZEL login">
+      <header class="brand-header">
+        <div class="brand-monogram" aria-hidden="true">
+          <span>H</span><i class="fa-regular fa-heart"></i>
+        </div>
+        <div class="brand-name"><span></span> H A Z E L <span></span></div>
+      </header>
+
+      <div class="welcome-heading">
+        <h1>Welcome Back</h1>
+        <p>to <span>HAZEL.</span></p>
+      </div>
+      <div class="heart-divider" aria-hidden="true"><span></span><i class="fa-regular fa-heart"></i><span></span></div>
+
+      <form id="loginForm" novalidate>
+        <label class="input-box" for="username">
+          <i class="fa-regular fa-user field-icon" aria-hidden="true"></i>
+          <input type="text" id="username" name="username" placeholder="Username" autocomplete="username" required>
+        </label>
+
+        <label class="input-box" for="email">
+          <i class="fa-regular fa-envelope field-icon" aria-hidden="true"></i>
+          <input type="email" id="email" name="email" placeholder="Email Address" autocomplete="email" required>
+        </label>
+
+        <div class="input-box password-box">
+          <i class="fa-solid fa-lock field-icon" aria-hidden="true"></i>
+          <input type="password" id="password" name="password" placeholder="Password" autocomplete="current-password" required>
+          <button class="toggle-password" type="button" id="togglePassword" aria-label="Show password">
+            <i class="fa-regular fa-eye"></i>
+          </button>
+        </div>
+
+        <div class="form-options">
+          <label class="remember-option">
+            <input type="checkbox" id="rememberMe">
+            <span class="custom-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+            <span>Remember Me</span>
+          </label>
+          <a href="#" id="forgotPassword">Forgot Password?</a>
+        </div>
+
+        <button type="submit" id="loginBtn">Login <span aria-hidden="true">→</span></button>
+      </form>
+
+      <p class="signup-text">Don't have an account? <a href="signup.html">Sign Up</a></p>
+    </section>
+  </main>
+
+  <script type="module" src="login.js"></script>
+</body>
+</html>
