@@ -1,8 +1,11 @@
+// ===============================
+// HAZEL — Accounts Page
+// ===============================
+
 document.addEventListener("DOMContentLoaded", function () {
 
     /* =========================
        LIVE TIMELINE
-       Start:
        18 June 2025 — 13:35
        Pakistan Standard Time
     ========================= */
@@ -14,14 +17,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const minutesElement = document.getElementById("minutes");
     const secondsElement = document.getElementById("seconds");
 
-
-    /* Start date */
     const startDate = new Date("2025-06-18T13:35:00+05:00");
 
-
-    /* =========================
-       ADD YEARS
-    ========================= */
+    // ===============================
+    // ADD YEARS
+    // ===============================
 
     function addYears(date, amount) {
 
@@ -31,9 +31,11 @@ document.addEventListener("DOMContentLoaded", function () {
         const originalDay = result.getDate();
 
         result.setDate(1);
+
         result.setFullYear(
             result.getFullYear() + amount
         );
+
         result.setMonth(originalMonth);
 
         const lastDay = new Date(
@@ -49,10 +51,9 @@ document.addEventListener("DOMContentLoaded", function () {
         return result;
     }
 
-
-    /* =========================
-       ADD MONTHS
-    ========================= */
+    // ===============================
+    // ADD MONTHS
+    // ===============================
 
     function addMonths(date, amount) {
 
@@ -79,50 +80,58 @@ document.addEventListener("DOMContentLoaded", function () {
         return result;
     }
 
-
-    /* =========================
-       UPDATE TIMELINE
-    ========================= */
+    // ===============================
+    // UPDATE TIMELINE
+    // ===============================
 
     function updateTimeline() {
 
+        const elements = [
+            yearsElement,
+            monthsElement,
+            daysElement,
+            hoursElement,
+            minutesElement,
+            secondsElement
+        ];
+
+        if (elements.some(element => !element)) {
+            return;
+        }
+
         const now = new Date();
 
-
-        /* If date hasn't arrived */
         if (now < startDate) {
 
-            yearsElement.textContent = "0";
-            monthsElement.textContent = "0";
-            daysElement.textContent = "0";
-            hoursElement.textContent = "0";
-            minutesElement.textContent = "0";
-            secondsElement.textContent = "0";
+            elements.forEach(element => {
+                element.textContent = "0";
+            });
 
             return;
         }
 
-
-        /* YEARS */
+        // YEARS
 
         let years =
             now.getFullYear() -
             startDate.getFullYear();
 
-        let yearAnchor =
-            addYears(startDate, years);
-
+        let yearAnchor = addYears(
+            startDate,
+            years
+        );
 
         if (yearAnchor > now) {
 
             years--;
 
-            yearAnchor =
-                addYears(startDate, years);
+            yearAnchor = addYears(
+                startDate,
+                years
+            );
         }
 
-
-        /* MONTHS */
+        // MONTHS
 
         let months =
             (now.getFullYear() -
@@ -131,26 +140,26 @@ document.addEventListener("DOMContentLoaded", function () {
             (now.getMonth() -
                 yearAnchor.getMonth());
 
-
-        let monthAnchor =
-            addMonths(yearAnchor, months);
-
+        let monthAnchor = addMonths(
+            yearAnchor,
+            months
+        );
 
         if (monthAnchor > now) {
 
             months--;
 
-            monthAnchor =
-                addMonths(yearAnchor, months);
+            monthAnchor = addMonths(
+                yearAnchor,
+                months
+            );
         }
 
-
-        /* REMAINING TIME */
+        // REMAINING TIME
 
         let remaining =
             now.getTime() -
             monthAnchor.getTime();
-
 
         const dayMS =
             24 * 60 * 60 * 1000;
@@ -161,36 +170,27 @@ document.addEventListener("DOMContentLoaded", function () {
         const minuteMS =
             60 * 1000;
 
-        const secondMS =
-            1000;
-
+        const secondMS = 1000;
 
         const days =
             Math.floor(remaining / dayMS);
 
-        remaining -=
-            days * dayMS;
-
+        remaining -= days * dayMS;
 
         const hours =
             Math.floor(remaining / hourMS);
 
-        remaining -=
-            hours * hourMS;
-
+        remaining -= hours * hourMS;
 
         const minutes =
             Math.floor(remaining / minuteMS);
 
-        remaining -=
-            minutes * minuteMS;
-
+        remaining -= minutes * minuteMS;
 
         const seconds =
             Math.floor(remaining / secondMS);
 
-
-        /* DISPLAY */
+        // DISPLAY
 
         yearsElement.textContent = years;
         monthsElement.textContent = months;
@@ -200,23 +200,19 @@ document.addEventListener("DOMContentLoaded", function () {
         secondsElement.textContent = seconds;
     }
 
+    // START TIMELINE
 
-    /* Start timeline immediately */
     updateTimeline();
 
-
-    /* Update every second */
     setInterval(updateTimeline, 1000);
 
 
-
-    /* =========================
-       BOTTOM NAVIGATION
-    ========================= */
+    // ===============================
+    // BOTTOM NAVIGATION
+    // ===============================
 
     const navigation =
         document.getElementById("mainNavigation");
-
 
     if (navigation) {
 
@@ -226,69 +222,46 @@ document.addEventListener("DOMContentLoaded", function () {
         let selectedItem = null;
         let navigationTimer = null;
 
-
         navItems.forEach(function (item) {
 
             item.addEventListener("click", function (event) {
 
-                /*
-                   First click:
-                   Expand item
-                */
+                // FIRST CLICK
 
                 if (selectedItem !== item) {
 
                     event.preventDefault();
 
-
                     navItems.forEach(function (navItem) {
 
-                        navItem.classList.remove(
-                            "selected"
-                        );
+                        navItem.classList.remove("selected");
 
                     });
-
 
                     selectedItem = item;
 
                     item.classList.add("selected");
 
+                    navigation.classList.add("expanded");
 
-                    clearTimeout(
-                        navigationTimer
-                    );
+                    clearTimeout(navigationTimer);
 
+                    // OPEN AFTER 3 SECONDS
 
-                    /*
-                       Open after 3 seconds
-                    */
+                    navigationTimer = setTimeout(function () {
 
-                    navigationTimer =
-                        setTimeout(function () {
+                        window.location.href = item.href;
 
-                            window.location.href =
-                                item.href;
-
-                        }, 3000);
-
+                    }, 3000);
 
                     return;
                 }
 
+                // SECOND CLICK
 
-                /*
-                   Second click:
-                   Open immediately
-                */
+                clearTimeout(navigationTimer);
 
-                clearTimeout(
-                    navigationTimer
-                );
-
-
-                window.location.href =
-                    item.href;
+                window.location.href = item.href;
 
             });
 
@@ -296,48 +269,87 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-});
 
-/* =========================
-   COPY DEVELOPER ID
-========================= */
+    // ===============================
+    // COPY DEVELOPER ID
+    // ===============================
 
-const copyDeveloper =
-    document.getElementById("copyDeveloper");
+    const copyDeveloper =
+        document.getElementById("copyDeveloper");
 
-const developerCode =
-    document.getElementById("developerCode");
+    const developerCode =
+        document.getElementById("developerCode");
 
+    if (copyDeveloper && developerCode) {
 
-if (copyDeveloper && developerCode) {
+        copyDeveloper.addEventListener("click", async function () {
 
-    copyDeveloper.addEventListener("click", async function () {
+            const code =
+                developerCode.textContent.trim();
 
-        try {
+            try {
 
-            await navigator.clipboard.writeText(
-                developerCode.textContent.trim()
-            );
+                if (navigator.clipboard && window.isSecureContext) {
 
-            copyDeveloper.innerHTML =
-                '<i class="fa-solid fa-check"></i>';
+                    await navigator.clipboard.writeText(code);
 
-            setTimeout(function () {
+                } else {
+
+                    const temporaryInput =
+                        document.createElement("textarea");
+
+                    temporaryInput.value = code;
+
+                    temporaryInput.style.position = "fixed";
+                    temporaryInput.style.opacity = "0";
+
+                    document.body.appendChild(temporaryInput);
+
+                    temporaryInput.select();
+
+                    const copied =
+                        document.execCommand("copy");
+
+                    temporaryInput.remove();
+
+                    if (!copied) {
+                        throw new Error("Clipboard copy failed.");
+                    }
+                }
+
+                const originalIcon =
+                    copyDeveloper.innerHTML;
 
                 copyDeveloper.innerHTML =
-                    '<i class="fa-regular fa-copy"></i>';
+                    '<i class="fa-solid fa-check"></i>';
 
-            }, 1500);
+                copyDeveloper.setAttribute(
+                    "aria-label",
+                    "Developer ID copied"
+                );
 
-        } catch (error) {
+                setTimeout(function () {
 
-            console.error(
-                "Failed to copy developer ID:",
-                error
-            );
+                    copyDeveloper.innerHTML = originalIcon;
 
-        }
+                    copyDeveloper.setAttribute(
+                        "aria-label",
+                        "Copy developer ID"
+                    );
 
-    });
+                }, 1500);
 
-}
+            } catch (error) {
+
+                console.error(
+                    "Failed to copy developer ID:",
+                    error
+                );
+
+            }
+
+        });
+
+    }
+
+});
