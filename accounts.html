@@ -222,57 +222,6 @@
     </nav>
 
 
-    <!-- NAVIGATION SCRIPT -->
-
-    <script>
-        const navigation = document.getElementById("mainNavigation");
-        const navItems = navigation.querySelectorAll(".nav-item");
-
-        let selectedItem = null;
-        let navigationTimer = null;
-
-        navItems.forEach((item) => {
-
-            item.addEventListener("click", function (event) {
-
-                event.preventDefault();
-
-                // Agar isi item par dobara click ho, foran open karo
-                if (selectedItem === item) {
-
-                    clearTimeout(navigationTimer);
-
-                    window.location.href = item.href;
-
-                    return;
-                }
-
-                // Pehli click par navigation expand karo
-                clearTimeout(navigationTimer);
-
-                selectedItem = item;
-
-                navigation.classList.add("expanded");
-
-                navItems.forEach((navItem) => {
-                    navItem.classList.remove("active");
-                });
-
-                item.classList.add("active");
-
-                // 3 seconds baad selected link open karo
-                navigationTimer = setTimeout(() => {
-
-                    window.location.href = item.href;
-
-                }, 3000);
-
-            });
-
-        });
-    </script>
-
-
     <!-- ==========================================
          FIREBASE AUTH GUARD
     =========================================== -->
@@ -311,7 +260,7 @@
 
     <!-- MAIN JAVASCRIPT -->
 
-    <script src="script.js"></script>
+    <script src="accounts.js" defer></script>
 
 </body>
         </html>
