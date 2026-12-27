@@ -157,5 +157,41 @@
 
     </main>
 
+    
+    <!-- ==========================================
+         FIREBASE AUTH GUARD
+    =========================================== -->
+
+    <script type="module">
+
+        import { auth } from "./firebase-config.js";
+
+        import {
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
+
+
+        onAuthStateChanged(auth, (user) => {
+
+            if (user) {
+
+                // User authenticated hai
+                // Protected page ko show karo
+
+                document.body.style.visibility = "visible";
+
+            } else {
+
+                // User authenticated nahi hai
+                // Login page par redirect karo
+
+                window.location.replace("index.html");
+
+            }
+
+        });
+
+    </script>
+
 </body>
 </html>
