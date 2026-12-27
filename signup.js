@@ -1,34 +1,26 @@
+
 // ===============================
-// Firebase Imports
+// HAZEL — Firebase Signup
+// Firebase configuration remains unchanged.
 // ===============================
 
 import { auth, db } from "./firebase-config.js";
 
 import {
-    createUserWithEmailAndPassword,
-    updateProfile,
-    deleteUser
+  createUserWithEmailAndPassword,
+  updateProfile,
+  deleteUser
 } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
 
 import {
-    collection,
-    query,
-    where,
-    getDocs,
-    doc,
-    setDoc,
-    serverTimestamp
+  collection,
+  query,
+  where,
+  getDocs,
+  doc,
+  setDoc,
+  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
-
-
-// ===============================
-// Theme
-// ===============================
-
-const savedTheme = localStorage.getItem("hazelTheme") || "black-gold";
-
-document.body.setAttribute("data-theme", savedTheme);
-
 
 // ===============================
 // Elements
@@ -47,413 +39,197 @@ const togglePassword = document.getElementById("togglePassword");
 const toggleConfirmPassword = document.getElementById("toggleConfirmPassword");
 
 const signupBtn = document.getElementById("signupBtn");
-
 const messageBox = document.getElementById("message");
 
-
 // ===============================
-// Message Function
+// Message Functions
 // ===============================
 
 function showMessage(message, type = "error") {
-
-    messageBox.textContent = message;
-
-    messageBox.className = `message show ${type}`;
+  messageBox.textContent = message;
+  messageBox.className = `message show ${type}`;
 }
-
-
-// ===============================
-// Clear Message
-// ===============================
 
 function clearMessage() {
-
-    messageBox.textContent = "";
-
-    messageBox.className = "message";
+  messageBox.textContent = "";
+  messageBox.className = "message";
 }
 
-
 // ===============================
-// Password Toggle
+// Password Toggles
 // ===============================
 
 togglePassword.addEventListener("click", () => {
-
-    if (passwordInput.type === "password") {
-
-        passwordInput.type = "text";
-
-        togglePassword.innerHTML =
-            '<i class="fa-solid fa-eye-slash"></i>';
-
-    } else {
-
-        passwordInput.type = "password";
-
-        togglePassword.innerHTML =
-            '<i class="fa-solid fa-eye"></i>';
-    }
+  const show = passwordInput.type === "password";
+  passwordInput.type = show ? "text" : "password";
+  togglePassword.textContent = show ? "◎" : "◉";
+  togglePassword.setAttribute(
+    "aria-label",
+    show ? "Hide password" : "Show password"
+  );
 });
-
-
-// ===============================
-// Confirm Password Toggle
-// ===============================
 
 toggleConfirmPassword.addEventListener("click", () => {
-
-    if (confirmPasswordInput.type === "password") {
-
-        confirmPasswordInput.type = "text";
-
-        toggleConfirmPassword.innerHTML =
-            '<i class="fa-solid fa-eye-slash"></i>';
-
-    } else {
-
-        confirmPasswordInput.type = "password";
-
-        toggleConfirmPassword.innerHTML =
-            '<i class="fa-solid fa-eye"></i>';
-    }
+  const show = confirmPasswordInput.type === "password";
+  confirmPasswordInput.type = show ? "text" : "password";
+  toggleConfirmPassword.textContent = show ? "◎" : "◉";
+  toggleConfirmPassword.setAttribute(
+    "aria-label",
+    show ? "Hide confirm password" : "Show confirm password"
+  );
 });
 
-
 // ===============================
-// Generate HAZEL ID
+// Generate Unique HAZEL ID
 // ===============================
 
 async function generateUniqueHazelId() {
+  for (let attempt = 0; attempt < 10; attempt++) {
+    let randomPart;
 
-    for (let attempt = 0; attempt < 10; attempt++) {
-
-        let randomPart;
-
-        if (window.crypto && crypto.randomUUID) {
-
-            randomPart = crypto
-                .randomUUID()
-                .replace(/-/g, "")
-                .substring(0, 6)
-                .toUpperCase();
-
-        } else {
-
-            randomPart = Math.random()
-                .toString(36)
-                .substring(2, 8)
-                .toUpperCase();
-        }
-
-        const hazelId = `HZL-${randomPart}`;
-
-
-        // Check whether this ID already exists
-
-        const usersRef = collection(db, "users");
-
-        const idQuery = query(
-            usersRef,
-            where("hazelId", "==", hazelId)
-        );
-
-        const snapshot = await getDocs(idQuery);
-
-
-        // ID available
-
-        if (snapshot.empty) {
-
-            return hazelId;
-        }
+    if (window.crypto && window.crypto.randomUUID) {
+      randomPart = window.crypto.randomUUID()
+        .replace(/-/g, "")
+        .substring(0, 6)
+        .toUpperCase();
+    } else {
+      randomPart = Math.random()
+        .toString(36)
+        .substring(2, 8)
+        .toUpperCase();
     }
 
-    throw new Error(
-        "Could not generate a unique HAZEL ID. Please try again."
-    );
-}
+    const hazelId = `HZL-${randomPart}`;
+    const usersRef = collection(db, "users");
 
+    const idQuery = query(
+      usersRef,
+      where("hazelId", "==", hazelId)
+    );
+
+    const snapshot = await getDocs(idQuery);
+
+    if (snapshot.empty) return hazelId;
+  }
+
+  throw new Error(
+    "Could not generate a unique HAZEL ID. Please try again."
+  );
+}
 
 // ===============================
 // Signup
 // ===============================
 
 form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  clearMessage();
 
-    event.preventDefault();
+  const name = nameInput.value.trim();
+  const username = usernameInput.value.trim();
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+  const confirmPassword = confirmPasswordInput.value;
 
-    clearMessage();
+  if (!name || !username || !email || !password || !confirmPassword) {
+    showMessage("Please fill all fields.");
+    return;
+  }
 
+  if (name.length < 2) {
+    showMessage("Please enter a valid name.");
+    return;
+  }
 
-    // Get values
+  const usernamePattern = /^[A-Za-z0-9_]{3,20}$/;
 
-    const name = nameInput.value.trim();
+  if (!usernamePattern.test(username)) {
+    showMessage(
+      "Username must be 3–20 characters and can only contain letters, numbers and _."
+    );
+    return;
+  }
 
-    const username = usernameInput.value.trim();
+  if (password.length < 6) {
+    showMessage("Password must be at least 6 characters long.");
+    return;
+  }
 
-    const email = emailInput.value.trim();
+  if (password !== confirmPassword) {
+    showMessage("Passwords do not match.");
+    return;
+  }
 
-    const password = passwordInput.value;
+  signupBtn.disabled = true;
+  signupBtn.textContent = "Creating Account...";
 
-    const confirmPassword = confirmPasswordInput.value;
+  let createdUser = null;
 
+  try {
+    const userCredential = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
 
-    // ===============================
-    // Basic Validation
-    // ===============================
+    createdUser = userCredential.user;
 
-    if (!name || !username || !email || !password || !confirmPassword) {
+    const hazelId = await generateUniqueHazelId();
 
-        showMessage("Please fill all fields.");
+    await updateProfile(createdUser, {
+      displayName: name
+    });
 
-        return;
+    await setDoc(doc(db, "users", createdUser.uid), {
+      uid: createdUser.uid,
+      name: name,
+      username: username,
+      usernameLower: username.toLowerCase(),
+      hazelId: hazelId,
+      createdAt: serverTimestamp()
+    });
+
+    showMessage(
+      `Account created successfully! Your HAZEL ID is ${hazelId}`,
+      "success"
+    );
+
+    signupBtn.textContent = "Account Created";
+
+    setTimeout(() => {
+      window.location.href = "accounts.html";
+    }, 1800);
+
+  } catch (error) {
+    console.error(error);
+
+    if (createdUser) {
+      try {
+        await deleteUser(createdUser);
+      } catch (deleteError) {
+        console.error("Could not rollback account:", deleteError);
+      }
     }
 
-
-    // Name validation
-
-    if (name.length < 2) {
-
-        showMessage("Please enter a valid name.");
-
-        return;
-    }
-
-
-    // Username validation
-
-    const usernamePattern = /^[A-Za-z0-9_]{3,20}$/;
-
-    if (!usernamePattern.test(username)) {
-
-        showMessage(
-            "Username must be 3–20 characters and can only contain letters, numbers and _."
-        );
-
-        return;
-    }
-
-
-    // Password validation
-
-    if (password.length < 6) {
-
-        showMessage(
-            "Password must be at least 6 characters long."
-        );
-
-        return;
-    }
-
-
-    // Confirm password
-
-    if (password !== confirmPassword) {
-
-        showMessage("Passwords do not match.");
-
-        return;
-    }
-
-
-    // ===============================
-    // Disable Button
-    // ===============================
-
-    signupBtn.disabled = true;
-
-    signupBtn.innerHTML =
-        '<i class="fa-solid fa-spinner fa-spin"></i> Creating Account...';
-
-
-    let createdUser = null;
-
-
-    try {
-
-        // ===============================
-        // Create Firebase Auth Account
-        // ===============================
-
-        const userCredential =
-            await createUserWithEmailAndPassword(
-                auth,
-                email,
-                password
-            );
-
-        createdUser = userCredential.user;
-
-
-        // ===============================
-        // Generate HAZEL ID
-        // ===============================
-
-        const hazelId =
-            await generateUniqueHazelId();
-
-
-        // ===============================
-        // Save Name in Firebase Auth
-        // ===============================
-
-        await updateProfile(createdUser, {
-
-            displayName: name
-
-        });
-
-
-        // ===============================
-        // Create Firestore User Profile
-        // ===============================
-
-        await setDoc(
-            doc(db, "users", createdUser.uid),
-            {
-
-                uid: createdUser.uid,
-
-                name: name,
-
-                username: username,
-
-                usernameLower: username.toLowerCase(),
-
-                hazelId: hazelId,
-
-                createdAt: serverTimestamp()
-
-            }
-        );
-
-
-        // ===============================
-        // Success
-        // ===============================
-
-        showMessage(
-            `Account created successfully! Your HAZEL ID is ${hazelId}`,
-            "success"
-        );
-
-
-        signupBtn.innerHTML =
-            '<i class="fa-solid fa-check"></i> Account Created';
-
-
-        // ===============================
-        // Go to Accounts
-        // ===============================
-
-        setTimeout(() => {
-
-            window.location.href = "accounts.html";
-
-        }, 1800);
-
-
-    } catch (error) {
-
-        console.error(error);
-
-
-        // ===============================
-        // If Firestore fails after Auth
-        // ===============================
-
-        if (createdUser) {
-
-            try {
-
-                await deleteUser(createdUser);
-
-            } catch (deleteError) {
-
-                console.error(
-                    "Could not rollback account:",
-                    deleteError
-                );
-            }
-        }
-
-
-        // ===============================
-        // Firebase Errors
-        // ===============================
-
-        switch (error.code) {
-
-            case "auth/email-already-in-use":
-
-                showMessage(
-                    "This email is already registered."
-                );
-
-                break;
-
-
-            case "auth/invalid-email":
-
-                showMessage(
-                    "Please enter a valid email address."
-                );
-
-                break;
-
-
-            case "auth/weak-password":
-
-                showMessage(
-                    "Password is too weak. Use at least 6 characters."
-                );
-
-                break;
-
-
-            case "auth/password-does-not-meet-requirements":
-
-                showMessage(
-                    "Password does not meet Firebase requirements."
-                );
-
-                break;
-
-
-            case "auth/operation-not-allowed":
-
-                showMessage(
-                    "Email/password signup is not enabled in Firebase."
-                );
-
-                break;
-
-
-            case "auth/network-request-failed":
-
-                showMessage(
-                    "Network error. Please check your internet connection."
-                );
-
-                break;
-
-
-            default:
-
-                showMessage(
-                    error.message || "Something went wrong."
-                );
-        }
-
-
-        // Reset button
-
-        signupBtn.disabled = false;
-
-        signupBtn.innerHTML =
-            '<i class="fa-solid fa-user-plus"></i> Create Account';
-    }
-
+    const messages = {
+      "auth/email-already-in-use": "This email is already registered.",
+      "auth/invalid-email": "Please enter a valid email address.",
+      "auth/weak-password": "Password is too weak. Use at least 6 characters.",
+      "auth/password-does-not-meet-requirements":
+        "Password does not meet Firebase requirements.",
+      "auth/operation-not-allowed":
+        "Email/password signup is not enabled in Firebase.",
+      "auth/network-request-failed":
+        "Network error. Please check your internet connection.",
+      "permission-denied":
+        "Could not save your profile. Please check Firestore permissions."
+    };
+
+    showMessage(
+      messages[error.code] || error.message || "Something went wrong."
+    );
+
+    signupBtn.disabled = false;
+    signupBtn.textContent = "Create Account";
+  }
 });
