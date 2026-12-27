@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>HAZEL | More</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{--page:#080808;--surface:#111;--surface2:#171717;--text:#f5f1e8;--muted:#aaa4a4;--accent:#d4af37;--accent-soft:#e8cc7a;--line:rgba(212,175,55,.23);--wash:rgba(212,175,55,.075);--shadow:0 12px 34px rgba(0,0,0,.22)}
+:root[data-theme="pink"]{--page:#10090d;--surface:#1b1016;--surface2:#24151d;--text:#fff5f8;--muted:#bcaab2;--accent:#e88ca8;--accent-soft:#f5b5c8;--line:rgba(232,140,168,.25);--wash:rgba(232,140,168,.09)}
+:root[data-theme="white-grey"]{--page:#eee;--surface:#fff;--surface2:#f7f7f7;--text:#202020;--muted:#777;--accent:#666;--accent-soft:#444;--line:rgba(0,0,0,.12);--wash:rgba(0,0,0,.045);--shadow:0 10px 28px rgba(0,0,0,.055)}
+*{box-sizing:border-box}html{min-height:100%;scroll-behavior:smooth}body{margin:0;min-height:100vh;background:var(--page);color:var(--text);font-family:'DM Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}a{color:inherit;text-decoration:none}
+.page{width:min(100%,760px);min-height:100svh;margin:0 auto;padding:25px 22px 42px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:46px}.round-action{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--muted);box-shadow:var(--shadow);transition:transform .2s}.round-action:active{transform:scale(.94)}.brand-mark{color:var(--accent);font-family:'Playfair Display',Georgia,serif;font-size:14px;font-weight:700;letter-spacing:4px}
+.eyebrow{margin:0 0 12px;color:var(--accent);font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase}h1{margin:0;font-family:'Playfair Display',Georgia,serif;font-size:clamp(48px,12vw,68px);line-height:.98;letter-spacing:-2px;font-weight:600}h1 span{color:var(--accent);font-style:italic;font-weight:500}.subtitle{margin:12px 0 26px;color:var(--muted);font-size:14px;line-height:1.55}
+.intro-card{display:flex;align-items:center;gap:14px;padding:15px 16px;margin-bottom:25px;border:1px solid var(--line);border-radius:17px;background:var(--surface);box-shadow:var(--shadow)}.intro-icon{width:45px;height:45px;flex:0 0 45px;display:grid;place-items:center;border-radius:14px;background:var(--wash);color:var(--accent);font-size:17px}.intro-copy{min-width:0}.intro-copy h2{margin:0 0 3px;font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:600}.intro-copy p{margin:0;color:var(--muted);font-size:12px;line-height:1.45}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 10px}.section-label{margin:0;color:var(--accent);font-size:9px;font-weight:700;letter-spacing:2.3px;text-transform:uppercase}.option-count{color:var(--muted);font-size:10px}.search-wrap{position:relative;margin-bottom:13px}.search-wrap>i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px;pointer-events:none}.search-input{width:100%;height:43px;padding:0 42px 0 39px;border:1px solid var(--line);border-radius:12px;outline:none;background:var(--surface);color:var(--text);font:500 12px 'DM Sans',sans-serif;transition:border-color .2s,box-shadow .2s}.search-input::placeholder{color:var(--muted);opacity:.85}.search-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--wash)}.clear-search{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;display:none}.clear-search.visible{display:grid;place-items:center}
+.menu{display:grid;grid-template-columns:1fr;gap:9px}.menu-item{min-height:66px;display:flex;align-items:center;gap:12px;padding:10px 13px;border:1px solid var(--line);border-radius:15px;background:var(--surface);box-shadow:0 5px 17px rgba(0,0,0,.08);transition:transform .18s,border-color .18s,background .18s;-webkit-tap-highlight-color:transparent}.menu-item:hover{transform:translateY(-1px);border-color:var(--accent);background:var(--surface2)}.menu-item:active{transform:scale(.99)}.item-icon{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:12px;background:var(--wash);color:var(--accent);font-size:16px}.item-copy{min-width:0;flex:1}.item-title{display:block;margin-bottom:2px;color:var(--text);font-family:'Playfair Display',Georgia,serif;font-size:17px;font-weight:600}.item-description{display:block;color:var(--muted);font-size:10px;line-height:1.35}.item-arrow{color:var(--muted);font-size:12px;transition:transform .18s,color .18s}.menu-item:hover .item-arrow{color:var(--accent);transform:translateX(3px)}.empty-state{display:none;padding:24px 12px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center;font-size:12px}.empty-state i{display:block;margin-bottom:9px;color:var(--accent);font-size:19px}.future-space{min-height:90px;margin-top:22px;border-top:1px solid var(--line);opacity:.65}.footer{padding-top:13px;text-align:center;color:var(--muted);font-family:'Playfair Display',Georgia,serif;font-size:13px;font-style:italic}.footer span{color:var(--accent)}
+@media(min-width:600px){.page{padding:34px 34px 50px}.topbar{margin-bottom:58px}.menu{gap:10px}.menu-item{min-height:70px;padding:11px 15px}}@media(max-width:360px){.page{padding-inline:16px}.item-title{font-size:16px}.item-description{font-size:9px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="topbar">
+    <a class="round-action" href="accounts.html" aria-label="Back to HAZEL home"><i class="fa-solid fa-arrow-left"></i></a>
+    <div class="brand-mark">HAZEL</div>
+    <div class="round-action" aria-hidden="true"><i class="fa-regular fa-heart"></i></div>
+  </div>
+  <header>
+    <p class="eyebrow">A little space, just for you</p>
+    <h1>Explore <span>more.</span></h1>
+    <p class="subtitle">Your HAZEL space, gathered in one place.</p>
+  </header>
+  <section class="intro-card" aria-label="Explore HAZEL">
+    <div class="intro-icon"><i class="fa-solid fa-sparkles"></i></div>
+    <div class="intro-copy"><h2>Your space</h2><p>Find the little things you need, all in one place.</p></div>
+  </section>
+  <section aria-labelledby="options-heading">
+    <div class="section-head"><h2 class="section-label" id="options-heading">Your options</h2><span class="option-count" id="option-count">2 options</span></div>
+    <div class="search-wrap">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input class="search-input" id="option-search" type="search" placeholder="Search your options..." aria-label="Search More page options" autocomplete="off">
+      <button class="clear-search" id="clear-search" type="button" aria-label="Clear search"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <nav class="menu" id="options-list" aria-label="More options">
+      <a class="menu-item" href="notebook.html" data-search="notes notebook writing personal notes">
+        <span class="item-icon"><i class="fa-regular fa-note-sticky"></i></span>
+        <span class="item-copy"><span class="item-title">Notes</span><span class="item-description">A quiet place for your thoughts.</span></span>
+        <i class="fa-solid fa-chevron-right item-arrow" aria-hidden="true"></i>
+      </a>
+      <a class="menu-item" href="weather.html" data-search="hazel weather forecast temperature climate city">
+        <span class="item-icon"><i class="fa-solid fa-cloud-sun"></i></span>
+        <span class="item-copy"><span class="item-title">HAZEL Weather</span><span class="item-description">Current conditions and forecasts.</span></span>
+        <i class="fa-solid fa-chevron-right item-arrow" aria-hidden="true"></i>
+      </a>
+    </nav>
+    <div class="empty-state" id="empty-state" role="status"><i class="fa-regular fa-face-frown"></i>No matching options found.</div>
+  </section>
+  <div class="future-space" aria-hidden="true"></div>
+  <footer class="footer">Made with <span>♡</span></footer>
+</main>
+<script>
+(function applySavedTheme(){
+  try {
+    const savedTheme=localStorage.getItem('hazelTheme')||'black-gold';
+    const allowed=['black-gold','pink','white-grey'];
+    document.documentElement.setAttribute('data-theme',allowed.includes(savedTheme)?savedTheme:'black-gold');
+  } catch(error) { document.documentElement.setAttribute('data-theme','black-gold'); }
+})();
+const searchInput=document.getElementById('option-search');
+const clearButton=document.getElementById('clear-search');
+const optionItems=Array.from(document.querySelectorAll('.menu-item'));
+const emptyState=document.getElementById('empty-state');
+const optionCount=document.getElementById('option-count');
+function filterOptions(){
+  const query=searchInput.value.trim().toLowerCase();
+  let visibleCount=0;
+  optionItems.forEach(item=>{
+    const text=(item.innerText+' '+(item.dataset.search||'')).toLowerCase();
+    const matches=text.includes(query);
+    item.hidden=!matches;
+    if(matches) visibleCount++;
+  });
+  emptyState.style.display=visibleCount===0?'block':'none';
+  optionCount.textContent=visibleCount+(visibleCount===1?' option':' options');
+  clearButton.classList.toggle('visible',query.length>0);
+}
+searchInput.addEventListener('input',filterOptions);
+clearButton.addEventListener('click',()=>{searchInput.value='';filterOptions();searchInput.focus();});
+filterOptions();
+</script>
+</body>
+</html>
